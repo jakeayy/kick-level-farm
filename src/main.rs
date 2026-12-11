@@ -81,7 +81,9 @@ fn init_logging(verbose: u8) {
 // The bot is I/O-bound and light: one thread is plenty.
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
-    // rustls is built with the `ring` provider only (smaller than aws-lc).
+    // rustls is built with the `ring` provider only (smaller than aws-lc). rustls 0.23.48
+    // deprecates it for lacking post-quantum key exchange; kept until we choose to switch.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let cli = Cli::parse();
     init_logging(cli.verbose);
