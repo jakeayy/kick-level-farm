@@ -208,8 +208,8 @@ pub struct ActiveCampaign {
     pub name: String,
     #[serde(default)]
     pub status: String,
-    pub starts_at: Option<chrono::DateTime<chrono::Utc>>,
-    pub ends_at: Option<chrono::DateTime<chrono::Utc>>,
+    pub starts_at: Option<jiff::Timestamp>,
+    pub ends_at: Option<jiff::Timestamp>,
     #[serde(default)]
     pub connect_url: String,
     pub category: DropCategory,

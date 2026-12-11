@@ -10,6 +10,11 @@ the release workflow uses that section as the release notes.
 
 ## [Unreleased]
 
+### Security
+
+- Updated serde_json and url for RUSTSEC-2026-0592, RUSTSEC-2026-0649, RUSTSEC-2026-0650 and
+  RUSTSEC-2026-0659, and replaced the unmaintained chrono with jiff.
+
 ## [0.2.1] - 2026-11-13
 
 ### Added

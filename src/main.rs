@@ -70,18 +70,27 @@ fn init_logging(verbose: u8) {
         // No colour codes in `docker logs` / journald.
         .with_ansi(std::io::IsTerminal::is_terminal(&std::io::stdout()))
         .with_target(false)
-        .with_timer(tracing_subscriber::fmt::time::ChronoLocal::new(
-            "%H:%M:%S".into(),
-        ))
+        .with_timer(LocalTime)
         .finish()
         .with(filter)
         .init();
 }
 
+/// Log timestamps as local `HH:MM:SS`, using `TZ` or the system time zone.
+struct LocalTime;
+
+impl tracing_subscriber::fmt::time::FormatTime for LocalTime {
+    fn format_time(&self, w: &mut tracing_subscriber::fmt::format::Writer<'_>) -> std::fmt::Result {
+        write!(w, "{}", jiff::ZonedDateTime::now().strftime("%H:%M:%S"))
+    }
+}
+
 // The bot is I/O-bound and light: one thread is plenty.
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<()> {
-    // rustls is built with the `ring` provider only (smaller than aws-lc).
+    // rustls is built with the `ring` provider only (smaller than aws-lc). rustls 0.23.48
+    // deprecates it for lacking post-quantum key exchange; kept until we choose to switch.
+    #[allow(deprecated)]
     let _ = rustls::crypto::ring::default_provider().install_default();
     let cli = Cli::parse();
     init_logging(cli.verbose);

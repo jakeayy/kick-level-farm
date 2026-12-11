@@ -440,6 +440,7 @@ mod tests {
     /// connection; `usize::MAX` behaves like Kick. Real time with short
     /// intervals: tokio's paused clock skips ahead of real socket IO, so it can't be used here.
     async fn session_against_local_server(pongs: usize) -> (SessionEnd, Duration) {
+        #[allow(deprecated)] // See main().
         let _ = rustls::crypto::ring::default_provider().install_default();
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
         let addr = listener.local_addr().unwrap();

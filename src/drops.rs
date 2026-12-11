@@ -65,7 +65,7 @@ pub fn plan(
     cfg: &DropsConfig,
     skipped: &mut HashMap<String, String>,
 ) -> Vec<DropPlan> {
-    let now = chrono::Utc::now();
+    let now = jiff::Timestamp::now();
     let progress: HashMap<&str, &DropCampaign> =
         progress.iter().map(|p| (p.id.as_str(), p)).collect();
     let mut out = Vec::new();
@@ -135,8 +135,8 @@ pub fn plan(
         a.kind
             .cmp(&b.kind)
             .then_with(|| {
-                ea.unwrap_or(chrono::DateTime::<chrono::Utc>::MAX_UTC)
-                    .cmp(&eb.unwrap_or(chrono::DateTime::<chrono::Utc>::MAX_UTC))
+                ea.unwrap_or(jiff::Timestamp::MAX)
+                    .cmp(&eb.unwrap_or(jiff::Timestamp::MAX))
             })
             .then_with(|| a.remaining_minutes.cmp(&b.remaining_minutes))
     });
