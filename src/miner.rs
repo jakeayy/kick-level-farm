@@ -1481,7 +1481,7 @@ impl Miner {
         let watching: Vec<&str> = self.active.keys().map(String::as_str).collect();
         let events: u64 = self.stats.events.lock().unwrap().values().sum();
         let line = json!({
-            "ts": chrono::Utc::now().to_rfc3339(),
+            "ts": jiff::Timestamp::now().to_string(),
             "level": level.level,
             "total_xp": level.total_xp,
             "progress_xp": level.progress_xp,

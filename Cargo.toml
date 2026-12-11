@@ -8,10 +8,10 @@ repository = "https://github.com/jakeayy/kick-level-farm"
 
 [dependencies]
 anyhow = "1.0.104"
-chrono = { version = "0.4.45", default-features = false, features = ["clock", "std", "serde"] }
 clap = { version = "4.6.7", features = ["derive"] }
 fastrand = "2.5.0"
 futures-util = { version = "0.3.34", default-features = false, features = ["std", "sink"] }
+jiff = { version = "1.1.1", default-features = false, features = ["std", "serde", "tz-system", "tzdb-zoneinfo", "tzdb-bundle-platform"] }
 # rustls with the small `ring` provider instead of aws-lc.
 # Keep `http2`: Kick's firewall answers reqwest's HTTP/1.1 requests with 403 "blocked by security policy".
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls-no-provider", "gzip", "http2", "query"] }
@@ -23,7 +23,7 @@ tokio-tungstenite = { version = "0.30.0", default-features = false, features = [
 tokio-util = { version = "0.7.20", default-features = false }
 toml = "1.1.8"
 tracing = "0.1.44"
-tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "ansi", "std", "chrono"] }
+tracing-subscriber = { version = "0.3.23", default-features = false, features = ["fmt", "ansi", "std"] }
 
 [profile.release]
 lto = "fat"

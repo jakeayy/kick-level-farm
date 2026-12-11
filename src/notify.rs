@@ -102,7 +102,7 @@ impl Notifier {
                 "title": title.into(),
                 "description": description.into(),
                 "color": ev.color(),
-                "timestamp": chrono::Utc::now().to_rfc3339(),
+                "timestamp": jiff::Timestamp::now().to_string(),
             }]
         });
         let inner2 = inner.clone();
