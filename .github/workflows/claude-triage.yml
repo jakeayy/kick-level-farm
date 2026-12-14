@@ -77,7 +77,7 @@ jobs:
           ls -l .triage
 
       - id: claude
-        uses: anthropics/claude-code-action@c84e279f859e2591391e95bd309286eb111c345f # v1.0.284
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         env:
           # Belt and braces: scrub secrets from any subprocess Claude might start.
           CLAUDE_CODE_SUBPROCESS_ENV_SCRUB: "1"
